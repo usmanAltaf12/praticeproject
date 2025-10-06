@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<suite name="regression">
+  
+  <test thread-count="5" name="Test">
+    <classes>
+      <class name="praticeproject.BaseClass"/>
+      <class name="praticeproject.NewTestNg"/>
+    </classes>
+  </test> <!-- Test -->
+</suite> <!-- regression -->

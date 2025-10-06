@@ -14,6 +14,7 @@ public class CourseEnrollForm extends BaseObjectclass {
 	private By insertaddress= By.xpath("//input[@name='street']");
 	private By insertcity= By.xpath("//input[@name='city']");
 	private By insertstate= By.xpath("//input[@name='state']");
+	private By selectcountry=By.xpath("//select[@name='country']");
 	private By insertzip= By.xpath("//input[@name='postalCode']");
 	private By insertemail= By.xpath("//input[@name ='email']");
 	private By insertpass= By.xpath("//input[@name ='password']");
@@ -21,7 +22,11 @@ public class CourseEnrollForm extends BaseObjectclass {
 	private By selectcourse= By.xpath("//select[@id='role']");
 	private By checkbox = By.xpath("//input[@name='terms']");
 	private By clickenroll = By.xpath("//button[@class='btn btn-primary']");
+	private By alertmsg = By.xpath("//div[@class='alert alert-warning text-center']");
 	public CourseEnrollForm(WebDriver driver) {
+		super(driver);
+	
+	
 		this.driver=driver;
 	}
 	public WebElement insertfname() {
@@ -61,6 +66,12 @@ public class CourseEnrollForm extends BaseObjectclass {
 	public void sendstate() {
 		insertdata(insertstate(), "Maryland");
 	}
+	public WebElement selectcountry() {
+		return driver.findElement(selectcountry);
+	}
+	public void sendcountry() {
+		selector(selectcountry(), 2);
+	}
 	public WebElement insertzip() {
 		return driver.findElement(insertzip);
 	}
@@ -90,6 +101,7 @@ public class CourseEnrollForm extends BaseObjectclass {
 		}
 	public void sendcourse() {
 		selector(Selectcourse(), 1);
+	
 	}
 	public WebElement checkbox() {
 		return driver.findElement(checkbox);
@@ -105,8 +117,32 @@ public void click() {
 	
 }
 
+public WebElement alertmsg() {
+     return driver.findElement(alertmsg);
+ }
+public void alertmsgby() {
+	acceptalert();
+}
+//public WebElement cancelalert() {
+//	return driver.findElement(alertmsg);
+//}
+public void cancel() {
+	cancelalert();
+}
+
+//public String alertmsgby() {
+//	return alertmsgby().getText();
+	
+//}
+  public boolean successfully() {
+	return  alertmsg().isDisplayed();
+}
+}
+
+
+
 		
-	}
+	
 	
 	
 	

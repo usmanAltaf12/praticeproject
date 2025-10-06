@@ -18,7 +18,7 @@ public class Agile1testenrollnow extends BaseClass {
 
 	public static void main(String[] args) {
 		// TODO Auto-generated method stub
-     testsetup();
+        testsetup();
       home.clickenrollnow();
       insertion.sendfname();
       insertion.sendLname();
@@ -27,20 +27,19 @@ public class Agile1testenrollnow extends BaseClass {
       insertion.sendcity();
       insertion.sendpostalcode();
       insertion.sendstate();
-     
-      WebElement countrydropdown = driver.findElement(By.xpath("//select[@name='country']"));
-      Select sel = new Select(countrydropdown);
-      sel.getWrappedElement();
-      sel.selectByIndex(2);
+      insertion.sendcountry();
       insertion.sendemail();
       insertion.sendpass();
       insertion.sendcpass();
       insertion.sendcourse();
+      
       Actions action = new Actions(driver);
-      action.scrollToElement(driver.findElement(By.xpath("//input[@name='terms']"))).perform();
+     action.scrollToElement(driver.findElement(By.xpath("//input[@name='terms']"))).perform();
       insertion.radio();
-      action.scrollToElement(driver.findElement(By.xpath("//button[@class='btn btn-primary']"))).perform();
+     action.scrollToElement(driver.findElement(By.xpath("//button[@class='btn btn-primary']"))).perform();
       insertion.click();
+      insertion.alertmsg();
+      //insertion.assertvisibility(insertion.alertmsg().isDisplayed());
     
    
       
